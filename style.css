@@ -1,0 +1,416 @@
+:root {
+    --black: #1a1a1a;
+    --white: #ffffff;
+    --bg: #f0f0f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* ป้องกันการกดซูมและไฮไลท์สีฟ้า */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Mali', cursive; /* ฟอนต์ลายมือ */
+    background-color: var(--bg);
+    /* ลายจุด Background แบบมังงะ */
+    background-image: radial-gradient(var(--black) 1px, transparent 1px);
+    background-size: 20px 20px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.comic-container {
+    width: 90%;
+    max-width: 400px;
+    background: var(--white);
+    border: 4px solid var(--black);
+    /* เงาแบบการ์ตูน (Hard Shadow) */
+    box-shadow: 8px 8px 0px 0px var(--black); 
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden { display: none !important; }
+
+/* --- องค์ประกอบร่วม --- */
+.speech-bubble {
+    background: var(--white);
+    border: 3px solid var(--black);
+    border-radius: 50% 20% / 10% 40%;
+    padding: 15px;
+    margin-bottom: 20px;
+    position: relative;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+/* หางบอลลูนคำพูด */
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: var(--white);
+    border-bottom: 3px solid var(--black);
+    border-right: 3px solid var(--black);
+    transform: rotate(45deg);
+}
+
+.instruction {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* --- SCENE 1: ประตู --- */
+.door-frame {
+    width: 180px;
+    height: 260px;
+    border: 4px solid var(--black);
+    margin: 0 auto;
+    position: relative;
+    cursor: pointer;
+    background: #333;
+}
+
+.door {
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    border: 2px solid var(--black);
+    position: relative;
+    transition: transform 0.1s;
+    /* ลายเส้นบนประตู */
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #eee 10px, #eee 12px);
+}
+
+.knob {
+    width: 15px;
+    height: 15px;
+    background: var(--black);
+    border-radius: 50%;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+}
+
+.sign {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    border: 2px solid var(--black);
+    padding: 5px 10px;
+    font-weight: bold;
+    background: var(--white);
+}
+
+/* หลอดเลือด (Progress Bar) */
+.progress-bar-box {
+    width: 100%;
+    height: 20px;
+    border: 3px solid var(--black);
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+#door-progress {
+    width: 0%;
+    height: 100%;
+    background: var(--black);
+    transition: width 0.1s;
+}
+
+/* Animation ประตูสั่น */
+.shake { animation: shake 0.3s infinite; }
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+/* --- SCENE 2: เค้ก (ฉบับอัปเกรด 2 ชั้น) --- */
+.cake-container-new {
+    position: relative;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* เทียน */
+.candles-wrapper {
+    display: flex;
+    gap: 15px;
+    margin-bottom: -10px; /* ให้เทียนจมลงไปในเค้กนิดนึง */
+    z-index: 5;
+    position: relative;
+}
+
+.candle {
+    width: 18px;
+    height: 50px;
+    background: var(--white);
+    border: 3px solid var(--black);
+    position: relative;
+    cursor: pointer;
+}
+
+.stick {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 10px;
+    background: var(--black);
+}
+
+.flame {
+    width: 20px;
+    height: 30px;
+    background: var(--black); /* สีดำตอนดับ */
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.3s;
+}
+
+/* ไฟติด */
+.candle.lit .flame {
+    background: var(--white);
+    border: 3px solid var(--black);
+    transform: translateX(-50%) scale(1);
+    animation: flicker 0.5s infinite alternate;
+}
+
+/* ตัวเค้กชั้นบน */
+.cake-top-tier {
+    width: 140px;
+    height: 60px;
+    background: var(--white);
+    border: 4px solid var(--black);
+    border-bottom: none; /* เชื่อมกับชั้นล่าง */
+    position: relative;
+    z-index: 4;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-around;
+    overflow: visible;
+}
+
+/* ครีมย้อยๆ ที่ชั้นบน */
+.cream-drip {
+    width: 30px;
+    height: 25px;
+    background: var(--black);
+    border-radius: 0 0 15px 15px;
+}
+
+/* ตัวเค้กชั้นล่าง */
+.cake-bottom-tier {
+    width: 200px;
+    height: 80px;
+    background: var(--white);
+    border: 4px solid var(--black);
+    position: relative;
+    z-index: 3;
+    border-radius: 10px 10px 5px 5px;
+    overflow: hidden;
+}
+
+/* ลายคาดชั้นล่าง */
+.stripe-deco {
+    width: 100%;
+    height: 20px;
+    background: var(--black);
+    margin-top: 30px;
+}
+
+/* จานรอง */
+.cake-plate {
+    width: 240px;
+    height: 20px;
+    background: var(--white);
+    border: 4px solid var(--black);
+    border-radius: 50%;
+    margin-top: -10px; /* ให้ซ้อนกับเค้ก */
+    z-index: 2;
+    box-shadow: 0 5px 0 var(--black); /* เงาใต้จาน */
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-5deg); }
+    100% { transform: translateX(-50%) scale(1.1) rotate(5deg); }
+}
+
+
+/* ไฟติด */
+.candle.lit .flame {
+    /* แก้จาก var(--white) เป็นสีแดงครับ */
+    background: #ff3333; 
+    
+    /* คงขอบสีดำไว้เหมือนเดิม เพื่อให้เข้ากับธีมการ์ตูน */
+    border: 3px solid var(--black);
+    
+    transform: translateX(-50%) scale(1);
+    animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-5deg); }
+    100% { transform: translateX(-50%) scale(1.1) rotate(5deg); }
+}
+
+/* --- SCENE 3: การ์ด --- */
+.comic-title {
+    font-size: 3rem;
+    text-shadow: 4px 4px 0px #ccc;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.comic-panel {
+    border: 4px solid var(--black);
+    padding: 10px;
+    background: var(--white);
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+}
+
+.meme-img {
+    width: 100%;
+    max-width: 200px;
+    filter: grayscale(100%) contrast(1.2); /* ทำให้รูปเป็นขาวดำ */
+    margin-bottom: 15px;
+}
+
+.btn-comic {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Mali', cursive;
+    font-size: 1.2rem;
+    padding: 10px 30px;
+    border: none;
+    cursor: pointer;
+    transform: rotate(-2deg);
+    transition: transform 0.2s;
+}
+.btn-comic:hover {
+    transform: rotate(2deg) scale(1.1);
+}
+
+/* Confetti ขาวดำ */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--black);
+    z-index: 999;
+}
+/* --- แก้ไขส่วนแสดงจุดรหัสผ่าน (ให้เป็นแนวนอน) --- */
+.passcode-dots-box {
+    display: flex; /* บังคับให้ลูกๆ เรียงเป็นแนวนอน */
+    flex-direction: row; /* ย้ำว่าเป็นแนวนอน */
+    justify-content: center; /* จัดกึ่งกลาง */
+    align-items: center;
+    gap: 15px; /* ระยะห่างระหว่างจุด */
+    margin: 20px auto; /* เว้นระยะบนล่าง และจัดกลางจอ */
+    width: 100%; /* ให้กว้างเต็มพื้นที่เพื่อจัดกลางได้ */
+}
+
+/* ส่วนตัวจุด (เหมือนเดิม แต่เช็คความชัวร์) */
+.comic-dot {
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--black);
+    border-radius: 50%;
+    background: transparent;
+    transition: background 0.2s;
+    /* ป้องกันจุดบี้ ถ้าหน้าจอเล็ก */
+    flex-shrink: 0; 
+}
+
+.comic-dot.filled {
+    background: var(--black);
+}
+
+/* --- SCENE 1.5: PASSCODE (Comic Style) --- */
+
+.passcode-dots-box {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.comic-dot {
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--black);
+    border-radius: 50%;
+    background: transparent;
+    transition: background 0.2s;
+}
+
+.comic-dot.filled {
+    background: var(--black); /* ถ้ารหัสถูกป้อน จะถมดำ */
+}
+
+.comic-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 250px;
+    margin: 0 auto;
+}
+
+.comic-key {
+    background: var(--white);
+    border: 3px solid var(--black);
+    font-family: 'Mali', cursive;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 10px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--black); /* เงาแข็งแบบการ์ตูน */
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.comic-key:active {
+    transform: translate(2px, 2px); /* กดยุบลงไป */
+    box-shadow: 2px 2px 0 var(--black);
+}
+
+.comic-key:hover {
+    background: #eee;
+}
+
+.del-key {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+}

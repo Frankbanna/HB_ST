@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HBD My Friend</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="comic-container">
+        
+        <div id="scene-1" class="scene">
+            <div class="speech-bubble">เฮ้ย! นี่เขตหวงห้าม ⛔<br>จะเข้าต้อง "เคาะประตู" แรงๆ</div>
+            <div class="door-frame" onclick="knockDoor(event)">
+                <div class="door" id="door">
+                    <div class="knob"></div>
+                    <div class="sign">TOP SECRET</div>
+                </div>
+            </div>
+            <p class="instruction">(จิ้มที่ประตูรัวๆ เพื่อพังเข้าไป)</p>
+            <div class="progress-bar-box">
+                <div id="door-progress"></div>
+            </div>
+        </div>
+        
+
+    <div id="scene-passcode" class="scene hidden">
+            <div class="speech-bubble" id="passcode-msg">
+                หยุดก่อน! ✋<br>
+                บอก "รหัสลับ" มาซะดีๆ<br>
+                (ใบ้: วันเกิดแกไง!)
+            </div>
+            
+            <div class="passcode-dots-box">
+                <div class="comic-dot"></div>
+                <div class="comic-dot"></div>
+                <div class="comic-dot"></div>
+                <div class="comic-dot"></div>
+                <div class="comic-dot"></div>
+                <div class="comic-dot"></div>
+                <div class="comic-dot"></div>
+                <div class="comic-dot"></div>
+            </div>
+
+            <div class="comic-keypad">
+                <button class="comic-key" onclick="pressBirthKey(1)">1</button>
+                <button class="comic-key" onclick="pressBirthKey(2)">2</button>
+                <button class="comic-key" onclick="pressBirthKey(3)">3</button>
+                <button class="comic-key" onclick="pressBirthKey(4)">4</button>
+                <button class="comic-key" onclick="pressBirthKey(5)">5</button>
+                <button class="comic-key" onclick="pressBirthKey(6)">6</button>
+                <button class="comic-key" onclick="pressBirthKey(7)">7</button>
+                <button class="comic-key" onclick="pressBirthKey(8)">8</button>
+                <button class="comic-key" onclick="pressBirthKey(9)">9</button>
+                <button class="comic-key" style="visibility: hidden;"></button>
+                <button class="comic-key" onclick="pressBirthKey(0)">0</button>
+                <button class="comic-key del-key" onclick="clearBirthKey()">❌</button>
+            </div>
+        </div>
+       <div id="scene-2" class="scene hidden">
+            <div class="speech-bubble">
+                ในเมื่อมาแล้ว...<br>
+                ช่วย "จุดไฟ" เค้กให้หน่อย
+            </div>
+            
+            <div class="cake-container-new">
+                <div class="candles-wrapper">
+                    <div class="candle" onclick="lightCandle(this)">
+                        <div class="flame"></div>
+                        <div class="stick"></div>
+                    </div>
+                    <div class="candle" onclick="lightCandle(this)">
+                        <div class="flame"></div>
+                        <div class="stick"></div>
+                    </div>
+                    <div class="candle" onclick="lightCandle(this)">
+                        <div class="flame"></div>
+                        <div class="stick"></div>
+                    </div>
+                </div>
+
+                <div class="cake-top-tier">
+                    <div class="cream-drip"></div>
+                    <div class="cream-drip"></div>
+                    <div class="cream-drip"></div>
+                </div>
+
+                <div class="cake-bottom-tier">
+                    <div class="stripe-deco"></div>
+                </div>
+                
+                <div class="cake-plate"></div>
+            </div>
+
+            <p class="instruction" style="margin-top: 40px; position: relative; z-index: 10;">
+                (จิ้มที่ปลายเทียนเพื่อจุดไฟให้ครบทุกเล่ม)โ
+            </p>
+        </div>
+
+        <div id="scene-3" class="scene hidden">
+            <h1 class="comic-title">HAPPY BIRTHDAY!</h1>
+            <div class="comic-panel">
+                
+                    แก่ขึ้นอีกปีแล้วนะมึง!<br>
+                    ขอให้แข็งแรงๆ นะ (กินข้าวบ้างจะได้แข็งแรง) เข้าใจว่าชอบอยู่เงียบๆ แต่นานๆ ทีออกมาเจอเพื่อนบ้างก็ดีนะ <br>
+                    ปีนี้หัดกินข้าวให้ครบ 5 หมู่บ้างเถอะ กูไม่อยากไปเยี่ยมที่แผนกเบาหวาน นะเว้ย!
+                </p>
+            </div>
+            <button class="btn-comic" onclick="location.reload()">เล่นใหม่</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
